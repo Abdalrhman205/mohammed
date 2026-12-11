@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>From Korea to Libya — Automotive Journey</title>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#080b10;--white:#f4f6f8;--muted:#a5adb8;--blue:#6da8ff;--line:#ffffff24;--panel:#111821}
+*{box-sizing:border-box}html,body{height:100%;margin:0;background:var(--bg);color:var(--white);font-family:"DM Sans",sans-serif;overflow:hidden}
+.slide{position:absolute;inset:0;display:flex;align-items:center;padding:8vh 8vw 15vh;opacity:0;visibility:hidden;transform:scale(1.025);transition:opacity .85s ease,transform 1.2s cubic-bezier(.2,.7,.2,1),visibility .85s;overflow:hidden}
+.slide.active{opacity:1;visibility:visible;transform:scale(1)}
+.photo{position:absolute;inset:0;background-size:cover;background-position:center;z-index:-2;transform:scale(1.04);transition:transform 8s ease;filter:brightness(1.22) saturate(1.08) contrast(1.02)}
+.active .photo{transform:scale(1)}
+.photo:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#070a0fbd 0%,#070a0f78 38%,#070a0f08 78%),linear-gradient(0deg,#070a0f75 0%,transparent 48%)}
+.content{position:relative;z-index:2;max-width:680px}
+.eyebrow{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--blue);font-weight:700;margin:0 0 22px}
+h1,h2{font-family:Manrope,sans-serif;letter-spacing:-.055em;line-height:.98;margin:0;font-weight:800}
+h1{font-size:clamp(54px,8.5vw,116px)}h2{font-size:clamp(42px,6vw,78px)}
+h1 span,h2 span{color:var(--blue)}
+.sub{font-size:clamp(16px,1.6vw,21px);line-height:1.55;color:#d1d6dd;max-width:520px;margin:24px 0 0}
+.kicker{margin-top:32px;display:flex;align-items:center;gap:12px;color:#d8dee7;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.kicker:before{content:"";width:38px;height:1px;background:var(--blue)}
+.note{margin-top:28px;padding:14px 18px;border:1px solid var(--line);border-left:2px solid var(--blue);background:#0a1019a6;backdrop-filter:blur(12px);max-width:440px;color:#d5dbe4;font-size:14px;line-height:1.5}
+.side-card{position:absolute;right:8vw;bottom:18vh;width:min(340px,30vw);padding:20px 22px;border:1px solid #ffffff30;background:#0a1019b8;backdrop-filter:blur(14px);z-index:3}
+.side-card strong{display:block;font:700 14px Manrope;letter-spacing:.08em;text-transform:uppercase}
+.side-card p{margin:8px 0 0;color:#bac3ce;font-size:13px;line-height:1.5}
+.steps{display:flex;gap:10px;flex-wrap:wrap;margin-top:32px;max-width:600px}
+.step{border:1px solid #ffffff35;background:#0a1019a6;padding:10px 14px;color:#e5eaf0;font-size:12px;letter-spacing:.04em;backdrop-filter:blur(8px)}
+.step b{color:var(--blue);margin-right:8px}
+.split{display:grid;grid-template-columns:minmax(280px, .85fr) minmax(340px,1.15fr);gap:5vw;align-items:center;width:100%;position:relative;z-index:2}
+.split .content{max-width:540px}
+.photo-frame{height:min(58vh,570px);border:1px solid #ffffff30;position:relative;overflow:hidden;box-shadow:0 25px 80px #0008}
+.photo-frame img{width:100%;height:100%;object-fit:cover;display:block;filter:brightness(1.16) saturate(1.04) contrast(1.02);transition:transform 1s}
+.active .photo-frame img{transform:scale(1.035)}
+.photo-frame:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#05070b9c,transparent 45%)}
+.frame-label{position:absolute;z-index:2;left:20px;bottom:18px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#fff}
+.mini-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:28px}
+.mini{background:#0a1019b8;border:1px solid #ffffff27;overflow:hidden}
+.mini img{width:100%;height:105px;object-fit:cover;display:block}
+.mini span{display:block;padding:10px;font-size:11px;color:#d9e0e8}
+.checks{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:13px}
+.checks li{font-size:16px;color:#e5eaf0;display:flex;align-items:center;gap:12px}
+.checks li:before{content:"";width:7px;height:7px;background:var(--blue);border-radius:50%;box-shadow:0 0 14px #6da8ff}
+.before-after{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:28px}
+.ba-item{position:relative;height:190px;overflow:hidden;border:1px solid #ffffff35}
+.ba-item img{width:100%;height:100%;object-fit:cover;filter:brightness(1.14) saturate(.9)}
+.ba-item span{position:absolute;left:12px;bottom:12px;padding:7px 10px;background:#080b10d9;font-size:10px;letter-spacing:.2em}
+.mapline{display:flex;align-items:center;gap:14px;margin-top:30px;color:#dfe5ed;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.mapline .line{height:1px;width:100px;background:repeating-linear-gradient(90deg,var(--blue) 0 7px,transparent 7px 13px)}
+.progress-wrap{position:fixed;z-index:20;bottom:0;left:0;right:0;padding:22px 7vw 26px;display:flex;align-items:center;gap:18px;background:linear-gradient(0deg,#06090ef2,transparent)}
+.progress{height:2px;background:#ffffff30;flex:1;position:relative}
+.fill{height:100%;width:0;background:var(--blue);transition:width .7s}
+.count{font-size:10px;letter-spacing:.18em;color:#aab3bf;min-width:52px}
+.navbtn{width:38px;height:38px;border:1px solid #ffffff45;background:#0b111bd9;color:white;cursor:pointer;font-size:18px;transition:.25s}
+.navbtn:hover{background:var(--blue);color:#07101b;border-color:var(--blue)}
+.reveal{opacity:0;transform:translateY(24px);filter:blur(5px);transition:opacity .8s,transform .9s,filter .9s}
+.active .reveal{opacity:1;transform:none;filter:none;transition-delay:var(--delay,.15s)}
+@media(max-width:760px){
+ .slide{padding:8vh 7vw 17vh;align-items:flex-start}
+ .split{grid-template-columns:1fr;gap:22px}
+ .photo-frame{height:27vh;min-height:190px}
+ .content{max-width:100%}
+ .side-card{right:7vw;bottom:18vh;width:44vw;padding:13px}
+ .side-card p{font-size:11px}
+ .mini-grid{gap:7px}.mini img{height:75px}
+ .mini span{font-size:9px;padding:7px}
+ .before-after{gap:7px}.ba-item{height:130px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<!-- Images are documentary-style editorial photographs loaded from Unsplash. -->
+<section class="slide active">
+ <div class="photo" style="background-image:url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=2200&q=90')"></div>
+ <div class="content">
+  <p class="eyebrow reveal" style="--delay:.1s">An automotive journey · South Korea to Libya</p>
+  <h1 class="reveal" style="--delay:.25s">From Korea<br>to <span>Libya.</span></h1>
+  <p class="sub reveal" style="--delay:.4s">A carefully managed journey: selecting quality used cars, restoring them with care, and preparing them for their next owner.</p>
+  <div class="kicker reveal" style="--delay:.6s">Import · Restore · Deliver</div>
+ </div>
+ <div class="side-card reveal" style="--delay:.8s"><strong>More than a car</strong><p>Every vehicle goes through a journey of inspection, care and preparation before it reaches its new owner.</p></div>
+</section>
+
+<section class="slide">
+ <div class="photo" style="background-image:url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=2200&q=88')"></div>
+ <div class="split">
+  <div class="content"><p class="eyebrow reveal">Stage 01 · Vehicle selection</p><h2 class="reveal" style="--delay:.15s">Finding the right <span>car.</span></h2><p class="sub reveal" style="--delay:.3s">The process starts in South Korea, where suitable vehicles are researched, compared and selected according to their condition and value.</p><div class="steps reveal" style="--delay:.45s"><div class="step"><b>01</b>Research</div><div class="step"><b>02</b>Compare</div><div class="step"><b>03</b>Select</div></div></div>
+  <div class="photo-frame reveal" style="--delay:.3s"><img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1200&q=88" alt="Modern car ready for selection"><span class="frame-label">Vehicle selection</span></div>
+ </div>
+</section>
+
+<section class="slide">
+ <div class="photo" style="background-image:url('https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=2200&q=88')"></div>
+ <div class="content"><p class="eyebrow reveal">Stage 02 · Purchase & shipping</p><h2 class="reveal" style="--delay:.15s">From the auction<br>to the <span>sea.</span></h2><p class="sub reveal" style="--delay:.3s">After the purchase is completed, the vehicle is prepared for export and safely transported by sea toward Libya.</p><div class="mapline reveal" style="--delay:.5s"><span>South Korea</span><i class="line"></i><span>Libya</span></div></div>
+ <div class="side-card reveal" style="--delay:.6s"><strong>International shipping</strong><p>Careful handling and organized shipping help protect the vehicle throughout its journey.</p></div>
+</section>
+
+<section class="slide">
+ <div class="photo" style="background-image:url('https://images.unsplash.com/photo-1494412519320-aa613dfb7738?auto=format&fit=crop&w=2200&q=88')"></div>
+ <div class="split">
+  <div class="content"><p class="eyebrow reveal">Stage 03 · Arrival in Libya</p><h2 class="reveal" style="--delay:.15s">A new beginning<br>in <span>Libya.</span></h2><p class="sub reveal" style="--delay:.3s">When the shipment arrives, the vehicle is received and prepared for the next steps, including the required procedures and local transport.</p><ul class="checks reveal" style="--delay:.45s"><li>Vehicle receiving</li><li>Document checks</li><li>Preparation for inspection</li></ul></div>
+  <div class="photo-frame reveal" style="--delay:.3s"><img src="https://images.unsplash.com/photo-1494412519320-aa613dfb7738?auto=format&fit=crop&w=1200&q=88" alt="Port logistics and transport"><span class="frame-label">Arrival & logistics</span></div>
+ </div>
+</section>
+
+<section class="slide">
+ <div class="photo" style="background-image:url('https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=2200&q=88')"></div>
+ <div class="split">
+  <div class="content"><p class="eyebrow reveal">Stage 04 · Inspection</p><h2 class="reveal" style="--delay:.15s">Know the car<br>inside <span>out.</span></h2><p class="sub reveal" style="--delay:.3s">Experienced technicians inspect the vehicle to understand its real condition and identify any work that may be needed.</p><ul class="checks reveal" style="--delay:.45s"><li>Engine and mechanical condition</li><li>Brakes, tyres and suspension</li><li>Electrical systems and bodywork</li></ul></div>
+  <div class="photo-frame reveal" style="--delay:.3s"><img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1200&q=88" alt="Technician inspecting a vehicle"><span class="frame-label">Professional inspection</span></div>
+ </div>
+</section>
+
+<section class="slide">
+ <div class="photo" style="background-image:url('https://images.unsplash.com/photo-1487754180451-c456f719a1fc?auto=format&fit=crop&w=2200&q=88')"></div>
+ <div class="split">
+  <div class="content"><p class="eyebrow reveal">Stage 05 · Repair & maintenance</p><h2 class="reveal" style="--delay:.15s">Restoring what<br><span>matters.</span></h2><p class="sub reveal" style="--delay:.3s">Skilled mechanics carry out the necessary repairs and maintenance, focusing on reliability, safety and performance.</p><div class="note reveal" style="--delay:.5s">The work depends on each vehicle's inspection results. No two cars require exactly the same process.</div></div>
+  <div class="photo-frame reveal" style="--delay:.3s"><img src="https://images.unsplash.com/photo-1487754180451-c456f719a1fc?auto=format&fit=crop&w=1200&q=88" alt="Mechanic working on a vehicle"><span class="frame-label">Workshop · Skilled technicians</span></div>
+ </div>
+</section>
+
+<section class="slide">
+ <div class="photo" style="background-image:url('https://images.unsplash.com/photo-1601362840469-51e4d8d58785?auto=format&fit=crop&w=2200&q=88')"></div>
+ <div class="split">
+  <div class="content"><p class="eyebrow reveal">Stage 06 · Restoration & detailing</p><h2 class="reveal" style="--delay:.15s">The difference is<br>in the <span>details.</span></h2><p class="sub reveal" style="--delay:.3s">The vehicle receives careful cleaning and detailing. Interior surfaces, paintwork and exterior details are refreshed to give it a clean, renewed appearance.</p><div class="before-after reveal" style="--delay:.45s"><div class="ba-item"><img src="https://images.unsplash.com/photo-1489824904134-891ab64532f1?auto=format&fit=crop&w=700&q=85" alt="Car before detailing"><span>BEFORE</span></div><div class="ba-item"><img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=700&q=85" alt="Clean restored car"><span>AFTER · FINISH</span></div></div></div>
+  <div class="photo-frame reveal" style="--delay:.3s"><img src="https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?auto=format&fit=crop&w=1200&q=88" alt="Car detailing"><span class="frame-label">Cleaning · Polishing · Detailing</span></div>
+ </div>
+</section>
+
+<section class="slide">
+ <div class="photo" style="background-image:url('https://images.unsplash.com/photo-1493238792000-8113da705763?auto=format&fit=crop&w=2200&q=88')"></div>
+ <div class="content"><p class="eyebrow reveal">Stage 07 · Final quality check</p><h2 class="reveal" style="--delay:.15s">Ready for its<br><span>next owner.</span></h2><p class="sub reveal" style="--delay:.3s">Before the car is offered for sale, the final checks make sure the agreed repairs are complete and the vehicle is clean and presentable.</p><ul class="checks reveal" style="--delay:.45s"><li>Final inspection and test drive</li><li>Interior and exterior cleaning</li><li>Vehicle documents prepared</li></ul></div>
+ <div class="side-card reveal" style="--delay:.6s"><strong>Quality comes first</strong><p>A clear, honest description of the vehicle helps build trust with future customers.</p></div>
+</section>
+
+<section class="slide">
+ <div class="photo" style="background-image:url('https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=2200&q=88')"></div>
+ <div class="split">
+  <div class="content"><p class="eyebrow reveal">Stage 08 · Marketing & selling</p><h2 class="reveal" style="--delay:.15s">Presented with<br><span>confidence.</span></h2><p class="sub reveal" style="--delay:.3s">The finished vehicle is photographed, advertised and presented to potential buyers with clear information about its condition and features.</p><div class="steps reveal" style="--delay:.45s"><div class="step"><b>01</b>Photograph</div><div class="step"><b>02</b>Advertise</div><div class="step"><b>03</b>Connect</div></div></div>
+  <div class="photo-frame reveal" style="--delay:.3s"><img src="https://images.unsplash.com/photo-1560253023-3ec5d502959f?auto=format&fit=crop&w=1200&q=88" alt="Customer viewing a car"><span class="frame-label">Showroom experience</span></div>
+ </div>
+</section>
+
+<section class="slide">
+ <div class="photo" style="background-image:url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=2200&q=88')"></div>
+ <div class="content"><p class="eyebrow reveal">The journey · Conclusion</p><h2 class="reveal" style="--delay:.15s">A better journey.<br>A <span>better choice.</span></h2><p class="sub reveal" style="--delay:.3s">From selecting a car in South Korea to preparing it for a new owner in Libya, every stage adds care, value and confidence.</p><div class="kicker reveal" style="--delay:.5s">Thank you for listening</div></div>
+</section>
+
+<div class="progress-wrap"><button class="navbtn" id="prev" aria-label="Previous slide">←</button><span class="count" id="count">01 / 10</span><div class="progress"><div class="fill" id="fill"></div></div><button class="navbtn" id="next" aria-label="Next slide">→</button></div>
+<script>
+document.querySelectorAll('img').forEach(img=>{img.addEventListener('error',()=>{if(!img.dataset.fallback){img.dataset.fallback='1';img.src='https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1400&q=85';}});});
+const slides=[...document.querySelectorAll('.slide')];let current=0,locked=false;
+function show(n){current=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,i)=>s.classList.toggle('active',i===current));document.getElementById('fill').style.width=((current+1)/slides.length*100)+'%';document.getElementById('count').textContent=String(current+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0')}
+document.getElementById('prev').addEventListener('click',()=>show(current-1));document.getElementById('next').addEventListener('click',()=>show(current+1));
+window.addEventListener('keydown',e=>{if(['ArrowRight','ArrowDown','PageDown',' '].includes(e.key)){e.preventDefault();show(current+1)}if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){e.preventDefault();show(current-1)}});
+let startX=0;window.addEventListener('touchstart',e=>startX=e.touches[0].clientX,{passive:true});window.addEventListener('touchend',e=>{let d=e.changedTouches[0].clientX-startX;if(Math.abs(d)>65)show(current+(d<0?1:-1))},{passive:true});
+</script>
+</body></html>
